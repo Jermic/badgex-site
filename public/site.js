@@ -17,7 +17,7 @@ for (const mode of modes) {
     for (const item of modes) item.setAttribute("aria-pressed", String(item === mode));
     for (const app of appItems) app.hidden = !individual;
     total.hidden = individual;
-    modeDescription.textContent = individual ? "每个 App 的角标独立显示" : "将有角标的 App 收进 BadgeX";
+    modeDescription.textContent = individual ? modeDescription.dataset.individual : modeDescription.dataset.summary;
     setOverview(!individual);
   });
 }

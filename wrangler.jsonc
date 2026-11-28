@@ -10,7 +10,11 @@
       "zone_name": "keai.dev"
     }
   ],
+  "build": {
+    "command": "node scripts/render-site.mjs"
+  },
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "html_handling": "drop-trailing-slash"
   }
 }

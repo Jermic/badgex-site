@@ -1,6 +1,8 @@
 # BadgeX 官网
 
-这是 BadgeX 的静态官网。站点文件位于 `public/`，可直接用浏览器打开 `public/index.html`。Cloudflare Workers Static Assets 通过 `wrangler.jsonc` 部署该目录。
+这是 BadgeX 的静态官网。页面模板和翻译分别位于 `scripts/site.html` 和 `scripts/translations.json`。Wrangler 会在本地预览或部署前执行 `node scripts/render-site.mjs`，将页面生成到 `public/`。
+
+使用 `npx wrangler@4 dev` 本地预览。英文、简体中文和繁體中文的路径分别是 `/`、`/zh` 和 `/zh-hant`。根路径会按浏览器语言选择，手动切换后记住选择。
 
 正式安装包通过本仓库的 GitHub Releases 发布。每个正式版本使用相同的附件名 `BadgeX.dmg`，供官网的最新版下载链接使用。
 
