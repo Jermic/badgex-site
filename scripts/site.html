@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="{{languageTag}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta name="badgex-download" content="https://github.com/Jermic/badgex-site/releases/latest/download/BadgeX.dmg">
+  <title>{{title}}</title>
+  <link rel="icon" href="/assets/badgex.png">
+  <link rel="stylesheet" href="/style.css">
+  {{languageMetadata}}
+  <script src="/language.js"></script>
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="#" aria-label="{{home}}"><img src="/assets/badgex.png" alt="" width="36" height="36">BadgeX</a>
+    <nav aria-label="{{navigation}}"><a href="#features">{{features}}</a><a href="#questions">{{faq}}</a><a class="nav-download" href="#download">{{download}}</a>{{languageMenu}}</nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">{{headlineFirst}}<br>{{headlineSecond}}</h1>
+        <p>{{intro}}</p>
+        <div class="hero-download">
+          <a class="primary" href="#download" data-download-link>{{downloadMac}}</a>
+          <div class="hero-release">
+            <span data-release-version hidden></span>
+            <a href="https://github.com/Jermic/badgex-site/releases">{{moreVersions}}</a>
+          </div>
+        </div>
+        <p class="requirement">{{requirement}}</p>
+      </div>
+      <figure class="demo" aria-label="{{previewLabel}}">
+        <div class="menu-strip">
+          <span class="desk-label">{{preview}}</span>
+          <div class="status-items" id="status-items">
+            <button id="badge-control" class="status-button" type="button" aria-label="{{toggle}}" aria-expanded="true" aria-controls="sample-overview"><img src="/assets/badgex.png" width="22" height="22" alt=""><span id="badge-total">2</span></button>
+            <span class="status-app" hidden><img src="/assets/mail.png" alt="{{mail}}" width="21" height="21">3</span>
+            <span class="status-app" hidden><img src="/assets/messages.png" alt="{{messages}}" width="21" height="21">1</span>
+          </div>
+        </div>
+        <div class="desktop">
+          <div class="overview" id="sample-overview">
+            <div class="overview-head"><strong>{{overview}}</strong><span>{{appCount}}</span></div>
+            <div class="app-row"><img src="/assets/mail.png" alt="" width="29" height="29"><span>{{mail}}</span><span class="count">3</span></div>
+            <div class="app-row"><img src="/assets/messages.png" alt="" width="29" height="29"><span>{{messages}}</span><span class="count">1</span></div>
+          </div>
+        </div>
+        <figcaption>
+          <span id="mode-description" aria-live="polite" data-summary="{{summaryDescription}}" data-individual="{{individualDescription}}">{{summaryDescription}}</span>
+          <div class="demo-controls">
+            <div class="mode-switch" role="group" aria-label="{{previewMode}}">
+              <button type="button" data-mode="summary" aria-pressed="true">{{summary}}</button>
+              <button type="button" data-mode="individual" aria-pressed="false">{{individual}}</button>
+            </div>
+            <button id="demo-autoplay" class="demo-autoplay" type="button" hidden
+                    aria-label="{{pauseDemo}}" data-pause="{{pauseDemo}}" data-play="{{playDemo}}"></button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="features wrap" id="features" aria-labelledby="features-title">
+      <div class="feature-copy">
+        <h2 id="features-title">{{featureHeading}}</h2>
+        <dl>
+          <div><dt>{{detectionTitle}}</dt><dd>{{detection}}</dd></div>
+          <div><dt>{{filterTitle}}</dt><dd>{{filter}}</dd></div>
+          <div><dt>{{backupTitle}}</dt><dd>{{backup}}</dd></div>
+        </dl>
+      </div>
+      <figure class="product-shot">
+        <div class="context-preview">
+          <div class="context-header">
+            <img src="/assets/chatgpt.png" alt="" width="30" height="30" loading="lazy">
+            <div><strong>ChatGPT</strong><span>{{sampleDockBadge}}</span></div>
+            <span class="context-open" aria-hidden="true">{{sampleOpen}} ↗</span>
+          </div>
+          <div class="context-rows">
+            <button id="sample-options" class="context-toggle" type="button"
+                    aria-expanded="false" aria-controls="sample-options-body">
+              {{sampleDisplayOptions}}<span class="context-chevron" aria-hidden="true"></span>
+            </button>
+            <div id="sample-options-body" class="context-options" inert>
+              <div>
+                <ul>
+                  <li>{{sampleHide30}}</li>
+                  <li>{{sampleHideToday}}</li>
+                  <li class="context-divider">{{sampleOriginal}}<span aria-hidden="true">✓</span></li>
+                  <li>{{sampleDot}}</li>
+                  <li>{{sampleAlways}}</li>
+                  <li class="context-divider">{{sampleBlock}}</li>
+                </ul>
+              </div>
+            </div>
+            <div class="context-quit" aria-hidden="true">{{sampleQuitApp}}</div>
+          </div>
+          <div class="context-footer" aria-hidden="true">
+            <span>{{sampleSettings}}</span><span>{{sampleQuitBadgeX}}</span>
+          </div>
+        </div>
+        <figcaption>{{imageCaption}}</figcaption>
+      </figure>
+    </section>
+
+    <section class="install wrap" id="download" aria-labelledby="download-title">
+      <div>
+        <h2 id="download-title">{{install}}</h2>
+        <p>{{requirement}}</p>
+        <a class="primary download-action" data-download-link data-release-button hidden>{{downloadDmg}}</a>
+        <p class="download-state" data-release-state>{{unavailable}}</p>
+        <a class="release-history" href="https://github.com/Jermic/badgex-site/releases">{{history}}</a>
+      </div>
+      <ol>
+        <li><strong>{{openDmg}}</strong><span>{{openDmgDescription}}</span></li>
+        <li><strong>{{drag}}</strong><span>{{dragDescription}}</span></li>
+        <li><strong>{{permission}}</strong><span>{{permissionDescription}}</span></li>
+      </ol>
+    </section>
+
+    <section class="questions wrap" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">{{faq}}</h2>
+      <div>
+        <details><summary>{{faqPermission}}</summary><p>{{faqPermissionAnswer}}</p></details>
+        <details><summary>{{faqMissing}}</summary><p>{{faqMissingAnswer}}</p></details>
+        <details><summary>{{faqContent}}</summary><p>{{faqContentAnswer}}</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#"><img src="/assets/badgex.png" alt="" width="28" height="28">BadgeX</a><span>{{footer}}</span></footer>
+</body>
+</html>

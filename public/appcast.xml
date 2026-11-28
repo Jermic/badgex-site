@@ -1,0 +1,32 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>BadgeX</title>
+        <item>
+            <title>0.3.2</title>
+            <pubDate>Sat, 28 Nov 2026 22:19:19 +0800</pubDate>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>0.3.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## English
+
+- **Update inside BadgeX.** Open Settings → About → Check for Updates to read release notes, download the update, and choose Install and Relaunch.
+- **More actions in the menu bar.** Right-click the BadgeX icon to check for updates or switch between Separate and Summary. The current display mode is marked with a check.
+
+If you’re upgrading from 0.3.1 or earlier, install 0.3.2 from `BadgeX.dmg` once. Future releases can be installed from BadgeX.
+
+## 简体中文
+
+- **在 BadgeX 内更新。** 打开「设置 → 关于 → 检查更新」，即可查看更新日志、下载新版，再点击「安装并重启」。
+- **主图标右键菜单更方便。** 右键点击菜单栏里的 BadgeX 图标，可以检查更新，也可以切换「独立／聚合」显示模式。当前模式会打勾。
+
+如果你使用的是 0.3.1 或更早版本，请先用 `BadgeX.dmg` 手动安装一次 0.3.2，之后即可在 BadgeX 内安装更新。
+]]></description>
+            <enclosure url="https://github.com/Jermic/badgex-site/releases/download/v0.3.2/BadgeX.dmg" length="3139191" type="application/octet-stream" sparkle:edSignature="ehObkk2/ymGu/T/cN/qp9kfFZI/ebrXfbbT1YLV0S1rqOFthTTXRPv2O1G+9iTJtZRX5zlsKjpDdyJ1n77f2CQ=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: U11DxNYHGR8MnzLed1L62lh8xy4tuRhlZgEkTQaEhxLHCqpLtbUYLpOU9lTxj86lLR/CVULPYKIilpHYFHQPDQ==
+length: 2070
+-->
