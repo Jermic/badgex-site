@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BadgeX 将应用的 Dock 角标带到 Mac 菜单栏。">
+  <meta name="badgex-download" content="">
+  <title>BadgeX · 把未读放到菜单栏</title>
+  <link rel="icon" href="assets/badgex.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="#" aria-label="BadgeX 首页"><img src="assets/badgex.png" alt="" width="36" height="36">BadgeX</a>
+    <nav aria-label="主导航"><a href="#features">功能</a><a href="#questions">常见问题</a><a class="nav-download" href="#download">下载</a></nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">把未读放到<br>菜单栏。</h1>
+        <p>BadgeX 将应用的 Dock 角标带到 Mac 菜单栏。看一眼就知道哪个 App 有未读，点一下就能打开。</p>
+        <a class="primary" href="#download" data-download-link>下载 Mac 版</a>
+        <p class="requirement">需要 macOS 14 或更新版本</p>
+      </div>
+      <figure class="demo" aria-label="BadgeX 菜单栏交互预览">
+        <div class="menu-strip">
+          <span class="desk-label">菜单栏预览</span>
+          <div class="status-items" id="status-items">
+            <button id="badge-control" class="status-button" type="button" aria-label="切换未读总览" aria-expanded="true" aria-controls="sample-overview"><img src="assets/badgex.png" width="22" height="22" alt=""><span id="badge-total">2</span></button>
+            <span class="status-app" hidden><img src="assets/mail.png" alt="邮件" width="21" height="21">3</span>
+            <span class="status-app" hidden><img src="assets/messages.png" alt="信息" width="21" height="21">1</span>
+          </div>
+        </div>
+        <div class="desktop">
+          <div class="overview" id="sample-overview">
+            <div class="overview-head"><strong>未读总览</strong><span>2 个应用</span></div>
+            <div class="app-row"><img src="assets/mail.png" alt="" width="29" height="29"><span>邮件</span><span class="count">3</span></div>
+            <div class="app-row"><img src="assets/messages.png" alt="" width="29" height="29"><span>信息</span><span class="count">1</span></div>
+          </div>
+        </div>
+        <figcaption>
+          <span id="mode-description" aria-live="polite">将有角标的 App 收进 BadgeX</span>
+          <div class="mode-switch" role="group" aria-label="预览显示模式">
+            <button type="button" data-mode="summary" aria-pressed="true">聚合</button>
+            <button type="button" data-mode="individual" aria-pressed="false">独立</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="features wrap" id="features" aria-labelledby="features-title">
+      <div class="feature-copy">
+        <h2 id="features-title">按你的方式显示</h2>
+        <dl>
+          <div><dt>自动发现，也能自己挑</dt><dd>显示所有可读取的 Dock 角标，或只监控白名单里的应用。</dd></div>
+          <div><dt>把打扰留在菜单之外</dt><dd>暂时隐藏某个 App，或加入黑名单。也可以把数字角标改成圆点。</dd></div>
+          <div><dt>换 Mac，带走设置</dt><dd>导出白名单、黑名单、分组和排序，在另一台 Mac 上导入。</dd></div>
+        </dl>
+      </div>
+      <figure class="product-shot">
+        <img src="assets/context.png" alt="BadgeX 右键面板，包含打开、显示选项、退出应用、设置和退出 BadgeX" width="528" height="386" loading="lazy">
+        <figcaption>右键点击 App 图标，即可调整显示选项</figcaption>
+      </figure>
+    </section>
+
+    <section class="install wrap" id="download" aria-labelledby="download-title">
+      <div>
+        <h2 id="download-title">安装 BadgeX</h2>
+        <p>需要 macOS 14 或更新版本。</p>
+        <a class="primary download-action" data-download-link data-release-button hidden>下载 DMG</a>
+        <p class="download-state" data-release-state>正式下载即将开放</p>
+      </div>
+      <ol>
+        <li><strong>打开 DMG</strong><span>下载后双击磁盘映像。</span></li>
+        <li><strong>拖入「应用程序」</strong><span>将 BadgeX 拖到 Applications 文件夹。</span></li>
+        <li><strong>按引导完成授权</strong><span>允许辅助功能权限后，BadgeX 就能读取 Dock 角标。</span></li>
+      </ol>
+    </section>
+
+    <section class="questions wrap" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">常见问题</h2>
+      <div>
+        <details><summary>为什么需要辅助功能权限？</summary><p>BadgeX 通过 macOS 的辅助功能接口读取 Dock 角标。你可以在「系统设置 → 隐私与安全性 → 辅助功能」管理授权。</p></details>
+        <details><summary>为什么有些 App 没有显示？</summary><p>BadgeX 只能读取应用提供给 Dock 的角标。若角标可读，可以在「设置 → 通用 → 角标诊断」查看应用是否被白名单、黑名单或临时隐藏设置过滤。</p></details>
+        <details><summary>BadgeX 能显示消息内容吗？</summary><p>BadgeX 显示 Dock 提供的数字、圆点等角标。点击 App 图标可以打开对应应用。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#"><img src="assets/badgex.png" alt="" width="28" height="28">BadgeX</a><span>为 macOS 菜单栏打造</span></footer>
+</body>
+</html>
