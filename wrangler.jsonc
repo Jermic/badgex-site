@@ -1,6 +1,15 @@
 {
   "name": "badgex-site",
   "compatibility_date": "2026-11-28",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "badgex.keai.dev",
+      "custom_domain": true,
+      "zone_name": "keai.dev"
+    }
+  ],
   "assets": {
     "directory": "./public"
   }

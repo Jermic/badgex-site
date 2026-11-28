@@ -4,4 +4,4 @@
 
 正式安装包通过本仓库的 GitHub Releases 发布。每个正式版本使用相同的附件名 `BadgeX.dmg`，供官网的最新版下载链接使用。
 
-推送到 `main` 后，Cloudflare Workers Builds 会自动部署到 [BadgeX 官网](https://badgex-site.jermic.workers.dev/)。
+推送到 `main` 后，Cloudflare Workers Builds 会自动部署到 [BadgeX 官网](https://badgex.keai.dev/)。
