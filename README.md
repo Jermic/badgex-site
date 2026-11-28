@@ -2,15 +2,17 @@
 
 <a href="https://badgex.keai.dev/en"><img src="public/assets/badgex.png" alt="BadgeX icon" width="112"></a>
 
-# BadgeX
+<h1>BadgeX <sub>by <a href="https://github.com/Jermic">Jermic</a></sub></h1>
 
 **See unread badges from the Dock in your Mac menu bar.**
 
 [![Latest release](https://img.shields.io/github/v/release/Jermic/badgex-site?label=release&color=111111)](https://github.com/Jermic/badgex-site/releases/latest) ![macOS 14 or later](https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white)
 
-**[Download for macOS](https://github.com/Jermic/badgex-site/releases/latest/download/BadgeX.dmg)** · [Website](https://badgex.keai.dev/en) · [简体中文](README.zh-CN.md)
+[Website](https://badgex.keai.dev/en)
 
-By [Jermic](https://github.com/Jermic)
+English · [简体中文](README.zh-CN.md)
+
+**[Download for macOS](https://github.com/Jermic/badgex-site/releases/latest/download/BadgeX.dmg)**
 
 </div>
 

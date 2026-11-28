@@ -2,15 +2,17 @@
 
 <a href="https://badgex.keai.dev/zh"><img src="public/assets/badgex.png" alt="BadgeX 图标" width="112"></a>
 
-# BadgeX
+<h1>BadgeX <sub>· 作者 <a href="https://github.com/Jermic">Jermic</a></sub></h1>
 
 **在 Mac 菜单栏查看 Dock 未读角标。**
 
 [![最新版本](https://img.shields.io/github/v/release/Jermic/badgex-site?label=release&color=111111)](https://github.com/Jermic/badgex-site/releases/latest) ![macOS 14 或更新版本](https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white)
 
-**[下载 Mac 版](https://github.com/Jermic/badgex-site/releases/latest/download/BadgeX.dmg)** · [官网](https://badgex.keai.dev/zh) · [English](README.md)
+[官网](https://badgex.keai.dev/zh)
 
-作者 [Jermic](https://github.com/Jermic)
+[English](README.md) · 简体中文
+
+**[下载 Mac 版](https://github.com/Jermic/badgex-site/releases/latest/download/BadgeX.dmg)**
 
 </div>
 
