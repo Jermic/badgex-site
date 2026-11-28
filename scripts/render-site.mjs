@@ -40,8 +40,7 @@ await Promise.all(languages.map(async language => {
       <ul>${options}</ul>
     </details>`;
   const markup = { languageMetadata, languageMenu };
-  const imageFile = ["zh", "tw"].includes(language.id) ? "context-chatgpt.png" : "context-chatgpt-en.png";
-  const strings = { ...localized, languageTag: language.tag, imageFile };
+  const strings = { ...localized, languageTag: language.tag };
   const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (Object.hasOwn(markup, key)) return markup[key];
     if (!Object.hasOwn(strings, key)) throw new Error(`Missing ${language.id} translation for ${key}`);

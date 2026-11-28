@@ -49,9 +49,13 @@
         </div>
         <figcaption>
           <span id="mode-description" aria-live="polite" data-summary="{{summaryDescription}}" data-individual="{{individualDescription}}">{{summaryDescription}}</span>
-          <div class="mode-switch" role="group" aria-label="{{previewMode}}">
-            <button type="button" data-mode="summary" aria-pressed="true">{{summary}}</button>
-            <button type="button" data-mode="individual" aria-pressed="false">{{individual}}</button>
+          <div class="demo-controls">
+            <div class="mode-switch" role="group" aria-label="{{previewMode}}">
+              <button type="button" data-mode="summary" aria-pressed="true">{{summary}}</button>
+              <button type="button" data-mode="individual" aria-pressed="false">{{individual}}</button>
+            </div>
+            <button id="demo-autoplay" class="demo-autoplay" type="button" hidden
+                    aria-label="{{pauseDemo}}" data-pause="{{pauseDemo}}" data-play="{{playDemo}}"></button>
           </div>
         </figcaption>
       </figure>
@@ -67,7 +71,35 @@
         </dl>
       </div>
       <figure class="product-shot">
-        <img src="/assets/{{imageFile}}" alt="{{imageAlt}}" width="528" height="386" loading="lazy">
+        <div class="context-preview">
+          <div class="context-header">
+            <img src="/assets/chatgpt.png" alt="" width="30" height="30" loading="lazy">
+            <div><strong>ChatGPT</strong><span>{{sampleDockBadge}}</span></div>
+            <span class="context-open" aria-hidden="true">{{sampleOpen}} ↗</span>
+          </div>
+          <div class="context-rows">
+            <button id="sample-options" class="context-toggle" type="button"
+                    aria-expanded="false" aria-controls="sample-options-body">
+              {{sampleDisplayOptions}}<span class="context-chevron" aria-hidden="true"></span>
+            </button>
+            <div id="sample-options-body" class="context-options" inert>
+              <div>
+                <ul>
+                  <li>{{sampleHide30}}</li>
+                  <li>{{sampleHideToday}}</li>
+                  <li class="context-divider">{{sampleOriginal}}<span aria-hidden="true">✓</span></li>
+                  <li>{{sampleDot}}</li>
+                  <li>{{sampleAlways}}</li>
+                  <li class="context-divider">{{sampleBlock}}</li>
+                </ul>
+              </div>
+            </div>
+            <div class="context-quit" aria-hidden="true">{{sampleQuitApp}}</div>
+          </div>
+          <div class="context-footer" aria-hidden="true">
+            <span>{{sampleSettings}}</span><span>{{sampleQuitBadgeX}}</span>
+          </div>
+        </div>
         <figcaption>{{imageCaption}}</figcaption>
       </figure>
     </section>

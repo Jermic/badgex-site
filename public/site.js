@@ -10,17 +10,62 @@ function setOverview(expanded) {
   badge.setAttribute("aria-expanded", String(expanded));
 }
 
-badge.addEventListener("click", () => setOverview(overview.hidden));
+function setMode(mode) {
+  const individual = mode.dataset.mode === "individual";
+  for (const item of modes) item.setAttribute("aria-pressed", String(item === mode));
+  for (const app of appItems) app.hidden = !individual;
+  total.hidden = individual;
+  modeDescription.textContent = modeDescription.dataset[mode.dataset.mode];
+  setOverview(!individual);
+}
+
+const autoplay = document.querySelector("#demo-autoplay");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let timer;
+let playing = false;
+
+function setPlaying(enabled) {
+  clearInterval(timer);
+  playing = enabled;
+  const label = playing ? autoplay.dataset.pause : autoplay.dataset.play;
+  autoplay.setAttribute("aria-label", label);
+  autoplay.title = label;
+  autoplay.classList.toggle("is-playing", playing);
+  modeDescription.setAttribute("aria-live", playing ? "off" : "polite");
+  if (playing) {
+    timer = setInterval(() => {
+      if (document.hidden) return;
+      setMode(modes[modes[0].getAttribute("aria-pressed") === "true" ? 1 : 0]);
+    }, 4500);
+  }
+}
+
+function applyMotionPreference() {
+  autoplay.hidden = reduceMotion.matches;
+  setPlaying(!reduceMotion.matches);
+}
+
+applyMotionPreference();
+reduceMotion.addEventListener("change", applyMotionPreference);
+autoplay.addEventListener("click", () => setPlaying(!playing));
+badge.addEventListener("click", () => {
+  setPlaying(false);
+  setOverview(overview.hidden);
+});
 for (const mode of modes) {
   mode.addEventListener("click", () => {
-    const individual = mode.dataset.mode === "individual";
-    for (const item of modes) item.setAttribute("aria-pressed", String(item === mode));
-    for (const app of appItems) app.hidden = !individual;
-    total.hidden = individual;
-    modeDescription.textContent = individual ? modeDescription.dataset.individual : modeDescription.dataset.summary;
-    setOverview(!individual);
+    setPlaying(false);
+    setMode(mode);
   });
 }
+
+const options = document.querySelector("#sample-options");
+const optionsBody = document.querySelector("#sample-options-body");
+options.addEventListener("click", () => {
+  const expanded = options.getAttribute("aria-expanded") !== "true";
+  options.setAttribute("aria-expanded", String(expanded));
+  optionsBody.inert = !expanded;
+});
 
 const defaultDownload = document.querySelector('meta[name="badgex-download"]').content.trim();
 const downloadLinks = document.querySelectorAll("[data-download-link]");
