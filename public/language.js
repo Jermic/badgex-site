@@ -1,14 +1,14 @@
 (() => {
   const storageKey = "badgex-language";
-  const localePaths = { en: "/", zh: "/zh", "zh-hant": "/zh-hant" };
+  const locales = new Set(Array.from(document.querySelectorAll("link[data-locale]"), link => link.dataset.locale));
   const url = new URL(window.location.href);
 
   function supportedLocale(tag) {
-    const normalized = tag.toLowerCase();
-    if (/^en(?:-|$)/.test(normalized)) return "en";
-    if (!/^zh(?:-|$)/.test(normalized)) return undefined;
-    if (/^zh-hans(?:-|$)/.test(normalized)) return "zh";
-    return /^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(normalized) ? "zh-hant" : "zh";
+    const [language, scriptOrRegion] = tag.toLowerCase().split("-");
+    if (language === "zh") {
+      return ["hant", "tw", "hk", "mo"].includes(scriptOrRegion) ? "tw" : "zh";
+    }
+    return language !== "tw" && locales.has(language) ? language : undefined;
   }
 
   if (url.pathname === "/" && url.searchParams.get("lang") !== "en") {
@@ -21,9 +21,10 @@
     const systemLocale = (navigator.languages?.length ? navigator.languages : [navigator.language])
       .map(supportedLocale)
       .find(Boolean);
-    const locale = Object.hasOwn(localePaths, preferred) ? preferred : systemLocale;
+    if (preferred === "zh-hant") preferred = "tw";
+    const locale = locales.has(preferred) ? preferred : systemLocale;
     if (locale && locale !== "en") {
-      url.pathname = localePaths[locale];
+      url.pathname = `/${locale}`;
       window.location.replace(url);
       return;
     }
@@ -37,9 +38,8 @@
     if (["#features", "#questions", "#download"].includes(url.hash)) destination.hash = url.hash;
     try {
       localStorage.setItem(storageKey, locale);
-      destination.searchParams.delete("lang");
     } catch {
-      // The English link carries an explicit language choice if storage is unavailable.
+      // The Explicit language paths still work when storage is unavailable.
     }
     event.preventDefault();
     window.location.assign(destination);

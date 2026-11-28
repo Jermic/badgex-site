@@ -135,7 +135,9 @@ footer .brand { color: var(--ink); font-size: 16px; }
   z-index: 2;
   inset-inline-end: 0;
   top: 100%;
-  min-width: 136px;
+  min-width: 145px;
+  max-height: min(420px, 65vh);
+  overflow-y: auto;
   margin: 6px 0 0;
   padding: 4px;
   list-style: none;
@@ -154,14 +156,17 @@ footer .brand { color: var(--ink); font-size: 16px; }
 }
 .language-menu a:hover, .language-menu a[aria-current] { background: var(--panel); text-decoration: none; }
 .language-menu a[aria-current]::after { content: "✓" / ""; }
-html[lang="en"] h1 {
+html:not([lang^="zh"]) h1 {
   font-size: clamp(36px, 4.6vw, 67px);
   letter-spacing: -.07em;
   line-height: 1.06;
   white-space: normal;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 460px) {
+@media (max-width: 600px) {
   .site-header nav > a:not(.nav-download) { display: none; }
-  html[lang="en"] h1 { font-size: clamp(36px, 9.5vw, 47px); }
+}
+@media (max-width: 460px) {
+  html:not([lang^="zh"]) h1 { font-size: clamp(36px, 9.5vw, 47px); }
 }

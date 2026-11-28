@@ -1,6 +1,4 @@
 .DS_Store
 .wrangler/
 node_modules/
-/public/index.html
-/public/zh.html
-/public/zh-hant.html
+/public/*.html
