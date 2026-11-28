@@ -72,6 +72,7 @@ dd, .questions details p { color: var(--muted); font-size: 14px; line-height: 1.
 .install p { color: #d2d2d2; font-size: 14px; line-height: 1.6; margin-top: 12px; }
 .install .download-state { display: inline-flex; border: 1px solid #4c4c4c; border-radius: 24px; padding: 7px 13px; margin-top: 20px; font-size: 12px; }
 .install .primary { margin-top: 20px; background: var(--paper); color: var(--ink); }
+.release-history { display: block; width: fit-content; margin-top: 14px; font-size: 13px; color: #d2d2d2; text-decoration: underline; text-underline-offset: 3px; }
 .install ol { padding-left: 25px; display: grid; gap: 12px; }
 .install li { border-bottom: 1px solid #444; padding: 0 0 11px 7px; }
 .install li:last-child { border: 0; padding-bottom: 0; }
